@@ -3,9 +3,59 @@ import type { ThemeSetArgs } from 'claude-code'
 import type { ThemeId } from '../types'
 import { makeColors } from './make-colors.js'
 
-// Each theme covers one mode. The desktop app keeps its own light/dark switch
-// (a mod can't override it yet), so a dark theme paints while the app is in
-// dark mode, and the app's own colors stand in the other mode.
+// Each theme covers one mode and names it in `overrideColorScheme`, so a dark
+// card turns the app dark even while it is set to light, and the other way.
+
+// Claude's own desktop palette, sent as a theme so each card forces its mode
+// instead of following the app's light/dark switch.
+const claudeLight = makeColors({
+  label: 'Claude Light',
+  only: 'light',
+  roles: {
+    accent: '#d97757',
+    danger: '#b53333',
+    success: '#2f7d4f',
+    warning: '#a65f00',
+    pro: '#7c5cd6',
+  },
+  light: {
+    gray: {
+      anchors: {
+        'surface-0': '#f5f4ed',
+        'surface-1': '#faf9f5',
+        'surface-2': '#ffffff',
+        'text-primary': '#141413',
+        'text-secondary': '#3d3d3a',
+        'text-muted': '#73726c',
+      },
+    },
+  },
+})
+
+const claudeDark = makeColors({
+  label: 'Claude Dark',
+  only: 'dark',
+  roles: {
+    accent: '#d97757',
+    danger: '#e5605c',
+    success: '#5fb37f',
+    warning: '#e0a040',
+    pro: '#a38cf0',
+  },
+  dark: {
+    gray: {
+      anchors: {
+        'surface-0': '#1f1e1d',
+        'surface-1': '#262624',
+        'surface-2': '#2b2a28',
+        'surface-3': '#30302e',
+        'text-primary': '#faf9f5',
+        'text-secondary': '#c2c0b6',
+        'text-muted': '#9c9a92',
+      },
+    },
+  },
+})
 
 // Codex's default chrome (ChatGPT.app 26.924): flat neutral grays.
 const codexLight = makeColors({
@@ -122,8 +172,7 @@ export type ThemeCard = {
   mode: ThemeMode
   // Four colors for the card's swatch: page, panel, text, accent.
   swatch: readonly string[]
-  // Absent for the app's own look, which `$.theme.clear()` brings back.
-  look?: ThemeSetArgs
+  look: ThemeSetArgs
   problems: readonly string[]
 }
 
@@ -133,15 +182,16 @@ export const THEMES: readonly ThemeCard[] = [
     id: 'claude-light',
     name: 'Claude Light',
     mode: 'light',
-    swatch: ['#faf9f5', '#ffffff', '#141413', '#d97757'],
-    problems: [],
+    swatch: ['#f5f4ed', '#ffffff', '#141413', '#d97757'],
+    look: { colors: claudeLight.theme, overrideColorScheme: 'light' },
+    problems: claudeLight.problems,
   },
   {
     id: 'codex-light',
     name: 'Codex Light',
     mode: 'light',
     swatch: ['#f2f2f2', '#ffffff', '#1a1c1f', '#0285ff'],
-    look: { colors: codexLight.theme },
+    look: { colors: codexLight.theme, overrideColorScheme: 'light' },
     problems: codexLight.problems,
   },
   {
@@ -149,22 +199,23 @@ export const THEMES: readonly ThemeCard[] = [
     name: 'VS Code Light',
     mode: 'light',
     swatch: ['#f8f8f8', '#ffffff', '#1f1f1f', '#005fb8'],
-    look: { colors: vscodeLight.theme },
+    look: { colors: vscodeLight.theme, overrideColorScheme: 'light' },
     problems: vscodeLight.problems,
   },
   {
     id: 'claude-dark',
     name: 'Claude Dark',
     mode: 'dark',
-    swatch: ['#262624', '#30302e', '#faf9f5', '#d97757'],
-    problems: [],
+    swatch: ['#1f1e1d', '#30302e', '#faf9f5', '#d97757'],
+    look: { colors: claudeDark.theme, overrideColorScheme: 'dark' },
+    problems: claudeDark.problems,
   },
   {
     id: 'codex-dark',
     name: 'Codex Dark',
     mode: 'dark',
     swatch: ['#181818', '#232323', '#ffffff', '#339cff'],
-    look: { colors: codexDark.theme },
+    look: { colors: codexDark.theme, overrideColorScheme: 'dark' },
     problems: codexDark.problems,
   },
   {
@@ -172,7 +223,7 @@ export const THEMES: readonly ThemeCard[] = [
     name: 'VS Code Dark',
     mode: 'dark',
     swatch: ['#181818', '#1f1f1f', '#cccccc', '#0078d4'],
-    look: { colors: vscodeDark.theme },
+    look: { colors: vscodeDark.theme, overrideColorScheme: 'dark' },
     problems: vscodeDark.problems,
   },
 ]

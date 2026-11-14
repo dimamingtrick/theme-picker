@@ -1,5 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { THEMES } from '../hooks/themes'
+
 const BAND = {
   plugin: 'theme-picker',
   component: 'AbovePrompt',
@@ -64,8 +66,10 @@ test('/theme opens the picker and a card applies its theme', async ($, on) => {
   expect(sets.length).toBe(1)
   expect((await ui.find({ type: 'Button', key: 'pick-vscode-dark' }))?.text).toBe('VS Code Dark ✓')
 
-  await ui.press({ key: 'pick-claude-light' })
-  expect(clears).toBe(1)
+  await ui.press({ key: 'pick-claude-dark' })
+  expect(sets.length).toBe(2)
+  expect(sets[1]).toMatchObject({ overrideColorScheme: 'dark' })
+  expect(clears).toBe(0)
   await ui.press({ key: 'close' })
   expect((await ui.find({ type: 'Text', text: /engine/ }))?.text).toBe('engine')
   await ui.unmount()
@@ -115,4 +119,12 @@ test('a theme 0.1 saved starts as its light variant', async ($, on) => {
 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   expect(labels).toEqual(['Codex Light'])
+})
+
+test('every theme is one Desktop paints, forcing its own mode', async () => {
+  for (const theme of THEMES) {
+    const unpainted = theme.problems.filter(line => line.startsWith("Desktop won't paint"))
+    expect(unpainted).toEqual([])
+    expect(theme.look.overrideColorScheme).toBe(theme.mode)
+  }
 })

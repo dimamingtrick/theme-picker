@@ -26,13 +26,6 @@ const apply = async ($: EngineInterface, id: ThemeId): Promise<void> => {
   await update($, current, () => id)
   await $.store.set(STORE_KEY, id)
 
-  if (theme.look === undefined) {
-    await $.theme.clear()
-    $.ui.status(undefined)
-
-    return
-  }
-
   const unpainted = theme.problems.find(line => {
     return line.startsWith("Desktop won't paint")
   })
@@ -124,16 +117,10 @@ export const register: Register = on => {
     if (saved !== undefined) {
       await update($, current, () => saved)
 
-      // The app's own look needs nothing set, and a clear here would wipe
-      // another mod's theme on every start.
-      const look = findTheme(saved).look
+      const set = await $.theme.set(findTheme(saved).look)
 
-      if (look !== undefined) {
-        const set = await $.theme.set(look)
-
-        if (!set.isDrawn) {
-          $.ui.status(set.reason)
-        }
+      if (!set.isDrawn) {
+        $.ui.status(set.reason)
       }
     }
 
