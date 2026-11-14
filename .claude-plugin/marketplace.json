@@ -1,0 +1,5 @@
+{
+  "name": "theme-picker",
+  "owner": { "name": "dimamingtrick" },
+  "plugins": [{ "name": "theme-picker", "source": "./" }]
+}
