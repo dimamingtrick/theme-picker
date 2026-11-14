@@ -1,7 +1,7 @@
 {
   "name": "theme-picker",
-  "version": "0.3.0",
-  "description": "/themes opens a picker above the prompt: Claude, Codex and VS Code, each in a light and a dark variant, VS Code with matching code highlighting.",
+  "version": "0.4.0",
+  "description": "/themes opens a picker above the prompt: Claude, Codex and VS Code, each in a light and a dark variant, VS Code with matching code highlighting, plus JetBrains Darcula.",
   "author": { "name": "dimamingtrick" },
   "types": "./types/index.d.ts"
 }

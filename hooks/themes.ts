@@ -164,6 +164,36 @@ const vscodeDark = makeColors({
   codeTheme: { dark: 'dark-plus' },
 })
 
+// JetBrains Darcula: editor #2b2b2b and the #313335 gutter as surfaces, code in
+// its own hues (orange keywords, green strings, blue numbers, yellow names).
+// Tool-window gray #3c3f41 sits too far from the page for the contrast floor, so
+// the panels stay a step above the editor.
+const darcula = makeColors({
+  label: 'Darcula',
+  only: 'dark',
+  roles: {
+    accent: '#cc7832',
+    danger: '#ff6b68',
+    success: '#6a8759',
+    warning: '#ffc66d',
+    pro: '#6897bb',
+  },
+  dark: {
+    gray: {
+      anchors: {
+        'surface-0': '#2b2b2b',
+        'surface-1': '#2f3133',
+        'surface-2': '#313335',
+        'surface-3': '#343638',
+        'text-primary': '#d4dbe2',
+        'text-secondary': '#a9b7c6',
+        'text-muted': '#939da7',
+      },
+    },
+    git: { added: '#629755', removed: '#c75450', modified: '#6897bb', merged: '#9876aa' },
+  },
+})
+
 export type ThemeMode = 'light' | 'dark'
 
 export type ThemeCard = {
@@ -176,7 +206,7 @@ export type ThemeCard = {
   problems: readonly string[]
 }
 
-// Light ones first, then dark: the picker draws them as two rows, hotkeys 1-6.
+// Light ones first, then dark: the picker draws them as two rows, hotkeys 1-7.
 export const THEMES: readonly ThemeCard[] = [
   {
     id: 'claude-light',
@@ -225,6 +255,14 @@ export const THEMES: readonly ThemeCard[] = [
     swatch: ['#181818', '#1f1f1f', '#cccccc', '#0078d4'],
     look: { colors: vscodeDark.theme, overrideColorScheme: 'dark' },
     problems: vscodeDark.problems,
+  },
+  {
+    id: 'darcula',
+    name: 'Darcula',
+    mode: 'dark',
+    swatch: ['#2b2b2b', '#3c3f41', '#a9b7c6', '#cc7832'],
+    look: { colors: darcula.theme, overrideColorScheme: 'dark' },
+    problems: darcula.problems,
   },
 ]
 

@@ -103,7 +103,24 @@ test('/themes codex dark applies it by name and the next session starts with it'
     origin: ORIGIN,
     presentation: PRESENTATION,
   })
-  expect(unknown.text).toBe('Нет темы «solarized». Есть: claude-light, codex-light, vscode-light, claude-dark, codex-dark, vscode-dark.')
+  expect(unknown.text).toBe('Нет темы «solarized». Есть: claude-light, codex-light, vscode-light, claude-dark, codex-dark, vscode-dark, darcula.')
+})
+
+test('/themes darcula applies the Darcula card', async ($, on) => {
+  const labels: string[] = []
+  mock.store(on)
+  on('theme.set', (_, e) => {
+    labels.push((e as { colors?: { label: string } }).colors?.label ?? '')
+
+    return { value: { isDrawn: true, requestId: 'theme' } }
+  })
+
+  for (const args of ['darcula', '7']) {
+    const ran = await $.command.run({ command: 'themes', args, origin: ORIGIN, presentation: PRESENTATION })
+    expect(ran.text).toBe('Тема: Darcula')
+  }
+
+  expect(labels).toEqual(['Darcula', 'Darcula'])
 })
 
 test('a theme 0.1 saved starts as its light variant', async ($, on) => {

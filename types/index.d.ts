@@ -5,6 +5,7 @@ export type ThemeId =
   | 'codex-dark'
   | 'vscode-light'
   | 'vscode-dark'
+  | 'darcula'
 
 declare module 'claude-code' {
   interface PluginState {

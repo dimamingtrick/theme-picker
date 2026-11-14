@@ -107,8 +107,8 @@ export const register: Register = on => {
     // `/themes` is listed in the typeahead.
     await $.command.register({
       name: 'themes',
-      description: 'Pick a theme: Claude, Codex or VS Code, light or dark',
-      argumentHint: '[codex dark | vscode light | ...]',
+      description: 'Pick a theme: Claude, Codex, VS Code (light or dark) or Darcula',
+      argumentHint: '[codex dark | vscode light | darcula | ...]',
       immediate: true,
     })
 

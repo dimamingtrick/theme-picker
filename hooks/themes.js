@@ -1,12 +1,9 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.findTheme = exports.toThemeId = exports.THEMES = void 0;
-var make_colors_js_1 = require("./make-colors.js");
+import { makeColors } from './make-colors.js';
 // Each theme covers one mode and names it in `overrideColorScheme`, so a dark
 // card turns the app dark even while it is set to light, and the other way.
 // Claude's own desktop palette, sent as a theme so each card forces its mode
 // instead of following the app's light/dark switch.
-var claudeLight = (0, make_colors_js_1.makeColors)({
+const claudeLight = makeColors({
     label: 'Claude Light',
     only: 'light',
     roles: {
@@ -29,7 +26,7 @@ var claudeLight = (0, make_colors_js_1.makeColors)({
         },
     },
 });
-var claudeDark = (0, make_colors_js_1.makeColors)({
+const claudeDark = makeColors({
     label: 'Claude Dark',
     only: 'dark',
     roles: {
@@ -54,7 +51,7 @@ var claudeDark = (0, make_colors_js_1.makeColors)({
     },
 });
 // Codex's default chrome (ChatGPT.app 26.924): flat neutral grays.
-var codexLight = (0, make_colors_js_1.makeColors)({
+const codexLight = makeColors({
     label: 'Codex Light',
     only: 'light',
     roles: {
@@ -78,7 +75,7 @@ var codexLight = (0, make_colors_js_1.makeColors)({
         git: { added: '#00a240', removed: '#ba2623', merged: '#924ff7' },
     },
 });
-var codexDark = (0, make_colors_js_1.makeColors)({
+const codexDark = makeColors({
     label: 'Codex Dark',
     only: 'dark',
     roles: {
@@ -105,7 +102,7 @@ var codexDark = (0, make_colors_js_1.makeColors)({
 });
 // VS Code's "Light Modern" and "Dark Modern" workbench colors, with the
 // "Light+" / "Dark+" code highlighting.
-var vscodeLight = (0, make_colors_js_1.makeColors)({
+const vscodeLight = makeColors({
     label: 'VS Code Light',
     only: 'light',
     roles: {
@@ -130,7 +127,7 @@ var vscodeLight = (0, make_colors_js_1.makeColors)({
     },
     codeTheme: { light: 'light-plus' },
 });
-var vscodeDark = (0, make_colors_js_1.makeColors)({
+const vscodeDark = makeColors({
     label: 'VS Code Dark',
     only: 'dark',
     roles: {
@@ -156,8 +153,37 @@ var vscodeDark = (0, make_colors_js_1.makeColors)({
     },
     codeTheme: { dark: 'dark-plus' },
 });
-// Light ones first, then dark: the picker draws them as two rows, hotkeys 1-6.
-exports.THEMES = [
+// JetBrains Darcula: editor #2b2b2b and the #313335 gutter as surfaces, code in
+// its own hues (orange keywords, green strings, blue numbers, yellow names).
+// Tool-window gray #3c3f41 sits too far from the page for the contrast floor, so
+// the panels stay a step above the editor.
+const darcula = makeColors({
+    label: 'Darcula',
+    only: 'dark',
+    roles: {
+        accent: '#cc7832',
+        danger: '#ff6b68',
+        success: '#6a8759',
+        warning: '#ffc66d',
+        pro: '#6897bb',
+    },
+    dark: {
+        gray: {
+            anchors: {
+                'surface-0': '#2b2b2b',
+                'surface-1': '#2f3133',
+                'surface-2': '#313335',
+                'surface-3': '#343638',
+                'text-primary': '#d4dbe2',
+                'text-secondary': '#a9b7c6',
+                'text-muted': '#939da7',
+            },
+        },
+        git: { added: '#629755', removed: '#c75450', modified: '#6897bb', merged: '#9876aa' },
+    },
+});
+// Light ones first, then dark: the picker draws them as two rows, hotkeys 1-7.
+export const THEMES = [
     {
         id: 'claude-light',
         name: 'Claude Light',
@@ -206,24 +232,28 @@ exports.THEMES = [
         look: { colors: vscodeDark.theme, overrideColorScheme: 'dark' },
         problems: vscodeDark.problems,
     },
+    {
+        id: 'darcula',
+        name: 'Darcula',
+        mode: 'dark',
+        swatch: ['#2b2b2b', '#3c3f41', '#a9b7c6', '#cc7832'],
+        look: { colors: darcula.theme, overrideColorScheme: 'dark' },
+        problems: darcula.problems,
+    },
 ];
 // Ids version 0.1 stored, before each theme split into two.
-var LEGACY = {
+const LEGACY = {
     claude: 'claude-light',
     codex: 'codex-light',
     vscode: 'vscode-light',
 };
-var toThemeId = function (value) {
-    var _a;
+export const toThemeId = (value) => {
     if (typeof value !== 'string') {
         return undefined;
     }
-    var theme = exports.THEMES.find(function (one) { return one.id === value; });
-    return (_a = theme === null || theme === void 0 ? void 0 : theme.id) !== null && _a !== void 0 ? _a : LEGACY[value];
+    const theme = THEMES.find(one => one.id === value);
+    return theme?.id ?? LEGACY[value];
 };
-exports.toThemeId = toThemeId;
-var findTheme = function (id) {
-    var _a;
-    return (_a = exports.THEMES.find(function (theme) { return theme.id === id; })) !== null && _a !== void 0 ? _a : exports.THEMES[0];
+export const findTheme = (id) => {
+    return THEMES.find(theme => theme.id === id) ?? THEMES[0];
 };
-exports.findTheme = findTheme;
